@@ -1,0 +1,9 @@
+.weather-search {
+  display: grid;
+  grid-template-columns: 1fr 0.5fr;
+}
+
+.weather-search,
+ion-button {
+  padding: 8px;
+}
