@@ -36,10 +36,11 @@ const getWeather = async (latitude: number, longitude: number): Promise<Openweat
         appid: apiKey,
       },
     });
-    let weather = response.data as OpenweatherWeather;
+    const weather = response.data as OpenweatherWeather;
     weather.date = timestampToDate(weather.dt);
     weather.main.temp = kelvinToCelsius(weather.main.temp);
     weather.main.feels_like = kelvinToCelsius(weather.main.feels_like);
+    weather.wind.speed = msToKmh(weather.wind.speed);
     return weather;
   } catch (error) {
     console.error(error);
@@ -51,7 +52,12 @@ const kelvinToCelsius = (kelvin: number): number => {
   return Math.round((kelvin - 273.15) * 10) / 10;
 };
 
-const timestampToDate = (timestamp: number): string => {
+// OpenWeather restituisce il vento in metri al secondo: 1 m/s = 3,6 km/h.
+const msToKmh = (metersPerSecond: number): number => {
+  return Math.round(metersPerSecond * 3.6 * 10) / 10;
+};
+
+const timestampToDate =(timestamp: number): string => {
   const date = new Date(timestamp * 1000);
   return (
     date.getDate().toString().padStart(2, "0") +

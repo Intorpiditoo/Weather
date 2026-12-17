@@ -1,26 +1,26 @@
 # Weather
 
-App mobile per il meteo, realizzata nel modulo Mobile dell'ITS. Mostra il meteo attuale di una
-posizione predefinita e permette di cercarne un'altra per nome della città. È fatta con Ionic
+App mobile per il meteo, realizzata nel modulo Mobile dell'ITS. Mostra il meteo attuale della
+posizione del telefono e permette di cercare qualsiasi città per nome. È fatta con Ionic
 React e Capacitor, quindi gira nel browser e può diventare un'app Android o iOS.
 
 ## Il mio lavoro
 
 Sono partito dal template a schede di Ionic e l'ho sostituito con l'app:
 
-- **Dashboard:** all'apertura carica il meteo di una posizione fissa e mostra un indicatore di
-  caricamento finché arrivano i dati.
+- **Dashboard:** all'apertura chiede la posizione al telefono e ne mostra il meteo. Se il
+  permesso viene negato o il GPS non risponde, usa una posizione predefinita e lo dice.
 - **Search:** cerca una città, ne ricava le coordinate con il geocoding di OpenWeather e mostra il
   meteo di quel punto.
 - **WeatherCard:** componente riusato dalle due pagine, con città, icona, condizione, data,
   temperatura, temperatura percepita, vento, umidità e pressione.
 - **weather.service.ts:** chiamate HTTP con il plugin nativo di Capacitor, conversione da Kelvin a
-  gradi Celsius e del timestamp in data leggibile.
+  gradi Celsius, del vento da m/s a km/h e del timestamp in data leggibile.
 - **Tipi TypeScript** per le risposte dell'API in `src/interfaces`.
 
 ## Tecnologie
 
-Ionic React, React, TypeScript, Capacitor, Vite, API OpenWeather.
+Ionic React, React, TypeScript, Capacitor (HTTP e Geolocation), Vite, API OpenWeather.
 
 ## Avvio
 
@@ -44,11 +44,15 @@ npx cap add android
 npx cap open android    # apre il progetto in Android Studio
 ```
 
+Per la posizione, in `android/app/src/main/AndroidManifest.xml` vanno aggiunti i permessi
+`ACCESS_COARSE_LOCATION` e `ACCESS_FINE_LOCATION`. Nel browser la posizione la chiede il browser
+stesso.
+
 ## Struttura
 
 ```
 src/
-  pages/Dashboard.tsx        meteo della posizione predefinita
+  pages/Dashboard.tsx        meteo della posizione del telefono
   pages/Search.tsx           ricerca per città
   components/WeatherCard.tsx scheda con i dati meteo
   services/weather.service.ts chiamate a OpenWeather e conversioni
@@ -57,8 +61,5 @@ src/
 
 ## Possibili miglioramenti
 
-- Usare la posizione reale del telefono nella Dashboard al posto delle coordinate fisse.
-- La velocità del vento arriva dall'API in metri al secondo ma è mostrata come km/h: va
-  moltiplicata per 3,6.
 - Mostrare un messaggio all'utente quando la città non viene trovata, oggi l'errore resta solo
   nella console.
