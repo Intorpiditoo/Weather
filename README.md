@@ -4,6 +4,13 @@ App mobile per il meteo, realizzata nel modulo Mobile dell'ITS. Mostra il meteo 
 posizione del telefono e permette di cercare qualsiasi città per nome. È fatta con Ionic
 React e Capacitor, quindi gira nel browser e può diventare un'app Android o iOS.
 
+## Schermate
+
+<p>
+  <img src="docs/screenshots/dashboard.png" width="250" alt="Dashboard">
+  <img src="docs/screenshots/search.png" width="250" alt="Ricerca per citta">
+</p>
+
 ## Il mio lavoro
 
 Sono partito dal template a schede di Ionic e l'ho sostituito con l'app:
